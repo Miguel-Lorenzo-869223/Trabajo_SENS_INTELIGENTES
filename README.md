@@ -120,7 +120,28 @@ Aplicación desarrollada en Python (`Tkinter` + `bleak` + `pyserial`) y empaquet
   </tr>
 </table>
 
-### Ejecución desde código fuente
-```bash
-pip install -r app_desktop/requirements.txt
-python app_desktop/posturaguard_app.py
+---
+
+## 6. Guía de Despliegue y Ejecución
+
+El repositorio permite reproducir tanto la parte embebida en el microcontrolador como las herramientas de adquisición y monitorización en PC.
+
+### 6.1. Despliegue del Firmware Embebido (`Arduino Nano 33 BLE`)
+1. **Requisitos de entorno:**
+   - **Arduino IDE 2.x** con el núcleo *Arduino Mbed OS Nano Boards* instalado.
+   - Librerías requeridas: `Arduino_LSM9DS1`, `ArduinoBLE` y la librería exportada de Edge Impulse (`ei-posturaguard-arduino-1.0.x.zip` mediante *Sketch $\rightarrow$ Include Library $\rightarrow$ Add .ZIP Library*).
+2. **Carga en placa:**
+   - Abrir `implementacion_final/firmware_arduino/posturaguard_t2t4_ble.ino`.
+   - Seleccionar placa **Arduino Nano 33 BLE** y el puerto COM correspondiente, y pulsar **Upload**.
+   - Al arrancar, mantener la espalda erguida durante **2 segundos** mientras completa la autocalibración inicial (LED azul $\rightarrow$ LED verde).
+
+### 6.2. Ejecución de las Aplicaciones Python desde Código Fuente
+1. **Clonar el repositorio y crear un entorno virtual:**
+   ```bash
+   git clone [https://github.com/TU_USUARIO/PosturaGuard-TinyML-T2T4.git](https://github.com/TU_USUARIO/PosturaGuard-TinyML-T2T4.git)
+   cd PosturaGuard-TinyML-T2T4
+   python -m venv .venv
+   # En Windows:
+   .venv\Scripts\activate
+   # En Linux / macOS:
+   source .venv/bin/activate
