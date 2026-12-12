@@ -167,7 +167,7 @@ pyinstaller --noconsole --onefile --name PosturaGuard app_desktop/posturaguard_a
 ```
 The compiled executable will be generated at `dist/PosturaGuard.exe`.
    python -m venv .venv
-   # En Windows:
+   #  Windows:
    .venv\Scripts\activate
-   # En Linux / macOS:
+   #  Linux / macOS:
    source .venv/bin/activate
